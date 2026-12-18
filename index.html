@@ -164,7 +164,7 @@ function startPeer(host){if(typeof Peer==='undefined'){netStatus('🤖 Solo + bo
  peer.on('open',()=>{startBC();if(host){const url=location.origin+location.pathname+'?room='+roomCode;history.replaceState(null,'',url);document.getElementById('copyBtn').style.display='';netStatus('🌐 Hosting party '+roomCode);chatLine('🔗','Party link ready — copy & share it!')}
   else if(roomCode){netStatus('🌐 Joining party '+roomCode+'…');setupConn(peer.connect('chaosparty-'+roomCode,{reliable:true}))}});
  peer.on('connection',setupConn);
- peer.on('error',e=>{netStatus('🤖 Solo + bots ('+e.type+')')});
+ peer.on('error',e=>{netStatus(bc?'🌐 Party live (tab sync) • online room retry via Create party link':'🤖 Solo + bots ('+e.type+')')});
 }
 function broadcastState(){const d0=null;const d={t:'state',id:myId,name:myName,color:myColor,x:Math.round(player.x),y:Math.round(player.y),score:player.score,face:player.face,r:22,stun:0,squash:0};for(const c of conns)if(c.open)c.send(d);if(bc)bc.postMessage(d)}
 function sendChat(msg){if(!msg.trim())return;chatLine(myName,msg);const d={t:'chat',id:myId,name:myName,msg};for(const c of conns)if(c.open)c.send(d);if(bc)bc.postMessage(d)}
